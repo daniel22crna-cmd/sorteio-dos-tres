@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Sorte</title>
+
+<style>
+  body {
+    background: #111;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 420px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  .info {
+    font-size: 18px;
+    margin: 6px 0;
+  }
+
+  .botoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  button {
+    height: 60px;
+    font-size: 22px;
+    background: #00bcd4;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button:active {
+    background: #0097a7;
+  }
+
+  #mensagem {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 24px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎮 Jogo da Sorte</h1>
+
+  <div class="info">❤️ Vidas: <span id="vidas">3</span></div>
+  <div class="info">🏁 Fase: <span id="fase">1</span> / 10</div>
+  <div class="info">⭐ Pontos: <span id="pontos">0</span></div>
+
+  <p>Escolha um número de 1 a 3:</p>
+
+  <div class="botoes">
+    <button onclick="jogar(1)">1</button>
+    <button onclick="jogar(2)">2</button>
+    <button onclick="jogar(3)">3</button>
+  </div>
+
+  <div id="mensagem"></div>
+</div>
+
+<script>
+  var vidas = 3;
+  var fase = 1;
+  var pontos = 0;
+  var FASE_MAX = 10;
+
+  function jogar(escolha) {
+    if (vidas <= 0 || fase > FASE_MAX) {
+      return;
+    }
+
+    var sorteado = Math.floor(Math.random() * 3) + 1;
+
+    if (escolha === sorteado) {
+      pontos += 2;
+      fase += 1;
+      document.getElementById("mensagem").innerText =
+        "✅ Acertou! Número sorteado: " + sorteado;
+    } else {
+      vidas -= 1;
+      pontos -= 1;
+      document.getElementById("mensagem").innerText =
+        "❌ Errou! Número sorteado: " + sorteado;
+
+      if (pontos <= -2 && fase > 1) {
+        fase -= 1;
+        pontos = 0;
+        document.getElementById("mensagem").innerText += " 🔙 Voltou uma fase!";
+      }
+    }
+
+    atualizar();
+
+    if (fase > FASE_MAX) {
+      document.body.innerHTML =
+        "<h1>🎉 PARABÉNS!</h1>" +
+        "<p>Você concluiu todas as 10 fases!</p>" +
+        "<p>⭐ Pontuação final: " + pontos + "</p>";
+    }
+
+    if (vidas <= 0) {
+      document.body.innerHTML =
+        "<h1>💀 FIM DE JOGO</h1>" +
+        "<p>Você chegou até a fase " + fase + "</p>" +
+        "<p>⭐ Pontos finais: " + pontos + "</p>";
+    }
+  }
+
+  function atualizar() {
+    document.getElementById("vidas").innerText = vidas;
+    document.getElementById("fase").innerText = fase;
+    document.getElementById("pontos").innerText = pontos;
+  }
+</script>
+
+</body>
+</html>
