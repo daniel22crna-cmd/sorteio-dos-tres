@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo da Sorte</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .info {
+      font-size: 18px;
+      margin: 6px 0;
+    }
+
+    .botoes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      height: 60px;
+      font-size: 22px;
+      background: #00bcd4;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:active {
+      background: #0097a7;
+    }
+
+    #mensagem {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎮 Jogo da Sorte</h1>
+
+    <div class="info">❤️ Vidas: <span id="vidas">3</span></div>
+    <div class="info">🏁 Fase: <span id="fase">1</span> / 10</div>
+    <div class="info">⭐ Pontos: <span id="pontos">0</span></div>
+
+    <p>Escolha um número de 1 a 3:</p>
+
+    <div class="botoes">
+      <button onclick="jogar(1)">1</button>
+      <button onclick="jogar(2)">2</button>
+      <button onclick="jogar(3)">3</button>
+    </div>
+
+    <div id="mensagem"></div>
